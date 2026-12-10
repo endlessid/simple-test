@@ -3,37 +3,28 @@
 <head>
 <meta charset="utf-8">
 <title>The Flesh</title>
-<meta name="claude:search" content="The Flesh is a short retro first-person 3D game prototype set in an abandoned medieval cheese cellar overgrown with living flesh. This version is a test gym: eight doorways are each blocked by living flesh built with a different technique, and the player cuts it with a sword or burns it with fireballs to compare how each one opens. Low-resolution pixelated dungeon crawler look.">
+<meta name="claude:search" content="The Flesh is a set of retro first-person 3D game prototypes about living flesh growing through a medieval cellar. This page is the index of releases: a short cellar level where you find a boy, and a test gym comparing eight ways flesh can react to a sword and fireballs. Pick a release to play it.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <style>
-  html, body { margin: 0; height: 100%; background: #000; overflow: hidden; font-family: "Courier New", monospace; color: #d8c8a8; }
-  canvas { width: 100vw; height: 100vh; object-fit: contain; image-rendering: pixelated; display: block; }
-  #hud { position: fixed; inset: 0; pointer-events: none; }
-  #cross { position: absolute; left: 50%; top: 50%; width: 4px; height: 4px; margin: -2px; background: #d8c8a8; opacity: .6; }
-  #mana { position: absolute; left: 24px; bottom: 24px; width: 180px; height: 10px; border: 2px solid #6a5a48; background: #120c0c; }
-  #mana i { display: block; height: 100%; width: 100%; background: #d2622a; }
-  #hint { position: absolute; right: 24px; bottom: 18px; font-size: 13px; opacity: .7; text-align: right; line-height: 1.5; }
-  #info { position: absolute; left: 24px; top: 18px; max-width: 560px; font-size: 13px; line-height: 1.5; background: rgba(0,0,0,.55); padding: 6px 10px; }
-  #info:empty { display: none; }
-  #overlay { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;
-             background: rgba(0,0,0,.82); text-align: center; cursor: pointer; }
-  #overlay h1 { font-size: 44px; letter-spacing: 10px; color: #a8302c; margin: 0 0 18px; }
-  #overlay p { max-width: 520px; line-height: 1.6; margin: 6px 0; }
+  body { margin: 0; min-height: 100vh; background: #0c0908; color: #d8c8a8; font-family: "Courier New", monospace; display: flex; justify-content: center; }
+  main { max-width: 640px; padding: 48px 24px; }
+  h1 { font-size: 40px; letter-spacing: 10px; color: #a8302c; margin: 0 0 8px; }
+  p { line-height: 1.6; }
+  a.rel { display: block; border: 2px solid #4a3a30; padding: 16px 18px; margin: 16px 0; color: inherit; text-decoration: none; }
+  a.rel:hover, a.rel:focus { border-color: #d2622a; }
+  a.rel b { color: #d2622a; font-size: 18px; }
+  small { opacity: .65; }
 </style>
 </head>
 <body>
-<canvas id="c"></canvas>
-<div id="hud">
-  <div id="cross"></div>
-  <div id="info"></div>
-  <div id="mana"><i></i></div>
-  <div id="hint">WASD move · mouse look<br>Left click / Space: sword · Right click / F: fireball<br>T: torch · L: lights · R: reset gates</div>
-</div>
-<div id="overlay">
+<main>
   <h1>THE FLESH</h1>
-  <p id="msg">Reaction gym. Eight gates, each blocked by flesh built a different way. Cut it and burn it; walk up to a gate to read how it works.</p>
-  <p><b>Click to enter</b></p>
-</div>
-<script type="module" src="src/main.js"></script>
+  <p>Prototype releases, newest first. Each one is kept as it was. Mouse and keyboard needed.</p>
+  <a class="rel" href="02-gym/index.html"><b>02 · Reaction gym</b><br>
+    One hall, eight gates, each blocked by flesh built a different way. Cut it, burn it, compare. Nothing regrows.</a>
+  <a class="rel" href="01-cellar/index.html"><b>01 · Cellar</b><br>
+    The first level: an abandoned cheese cellar, five rooms and a hallway. Follow the hacking sound to the boy. Flesh regrows.</a>
+  <p><small>WASD move · mouse look · left click sword · right click fireball</small></p>
+</main>
 </body>
 </html>

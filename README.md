@@ -3,6 +3,15 @@
 Retro first-person prototype: an abandoned medieval cheese cellar that something is growing in.
 Find the boy. The flesh blocks the way; fire and blade make it give.
 
+## Releases
+
+Each release is kept in its own folder and stays playable as it was; `index.html` at the root lists them.
+
+- `02-gym/` — reaction gym: eight gates, eight flesh techniques, no regrowth.
+- `01-cellar/` — first level: five rooms and a hallway, find the boy, flesh regrows.
+
+A new iteration that differs a lot gets a new numbered folder; small fixes go into the current one.
+
 ## Run
 
 Any static server from the repo root, e.g. `python3 -m http.server`, then open `http://localhost:8000`.
@@ -25,4 +34,4 @@ Walk up to a gate to read how it works, what the HD build would be and what to w
 Every gate answers the same three calls — `solid(x, y, z)`, `cut(point, slash, rayDir)`, `burn(point)` — and the
 sword, the fireball and the player's body all go through `solid`, so collision always matches the picture.
 
-The first cellar level (with the boy) is in git history at commit b542cb2. All tunables are in `CFG` at the top of `src/main.js`.
+All tunables are in `CFG` at the top of each release's `main.js`.
