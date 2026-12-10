@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>The Flesh — 03 Traversal course</title>
+<meta name="claude:search" content="The Flesh is a short retro first-person 3D game prototype set in an abandoned medieval cheese cellar overgrown with living flesh. This version is a traversal course: one tunnel that turns from brick to flesh, with six stations where the player burns the growth so it recoils, shrinks, tightens or swells, then squeezes, crouches, climbs or jumps past it. Low-resolution pixelated dungeon crawler look.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  html, body { margin: 0; height: 100%; background: #000; overflow: hidden; font-family: "Courier New", monospace; color: #d8c8a8; }
+  canvas { width: 100vw; height: 100vh; object-fit: contain; image-rendering: pixelated; display: block; }
+  #hud { position: fixed; inset: 0; pointer-events: none; }
+  #cross { position: absolute; left: 50%; top: 50%; width: 4px; height: 4px; margin: -2px; background: #d8c8a8; opacity: .6; }
+  #mana { position: absolute; left: 24px; bottom: 24px; width: 180px; height: 10px; border: 2px solid #6a5a48; background: #120c0c; }
+  #mana i { display: block; height: 100%; width: 100%; background: #d2622a; }
+  #hint { position: absolute; right: 24px; bottom: 18px; font-size: 13px; opacity: .7; text-align: right; line-height: 1.5; }
+  #info { position: absolute; left: 24px; top: 18px; max-width: 560px; font-size: 13px; line-height: 1.5; background: rgba(0,0,0,.55); padding: 6px 10px; }
+  #info:empty { display: none; }
+  #toast { position: absolute; left: 0; right: 0; top: 62%; text-align: center; font-size: 15px; opacity: 0; transition: opacity .4s; }
+  #overlay { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;
+             background: rgba(0,0,0,.82); text-align: center; cursor: pointer; }
+  #overlay h1 { font-size: 44px; letter-spacing: 10px; color: #a8302c; margin: 0 0 18px; }
+  #overlay p { max-width: 520px; line-height: 1.6; margin: 6px 0; }
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div id="hud">
+  <div id="cross"></div>
+  <div id="info"></div>
+  <div id="toast"></div>
+  <div id="mana"><i></i></div>
+  <div id="hint">WASD move · mouse look · Space: jump / climb · C or Shift: crouch<br>Left click: sword · Right click / F: fireball<br>R: reset flesh · 1-6: jump to a station</div>
+</div>
+<div id="overlay">
+  <h1>THE FLESH</h1>
+  <p id="msg">Traversal course. The tunnel turns to flesh as you near the core. Blades only make it grow back thicker. Fire makes it shrink back, but only for a while. Burn it, then squeeze, crouch, climb or jump past before it closes.</p>
+  <p><b>Click to enter</b></p>
+</div>
+<script type="module" src="main.js"></script>
+</body>
+</html>

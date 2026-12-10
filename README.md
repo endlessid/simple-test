@@ -7,6 +7,7 @@ Find the boy. The flesh blocks the way; fire and blade make it give.
 
 Each release is kept in its own folder and stays playable as it was; `index.html` at the root lists them.
 
+- `03-traversal/` — traversal course: one tunnel, six stations. Fire makes the flesh shrink back for a few seconds (recoil, shrink, shrivel, tighten, swell); the player squeezes, crouches, climbs or jumps past before it closes. Blades only thicken it.
 - `02-gym/` — reaction gym: eight gates, eight flesh techniques, no regrowth.
 - `01-cellar/` — first level: five rooms and a hallway, find the boy, flesh regrows.
 
