@@ -318,9 +318,10 @@ function heard(pos, near) {     // distance gain + stereo pan for a world-space 
 const player = { x: start[0], z: start[1], yaw: Math.PI, pitch: 0, mana: CFG.mana.max, torch: true, swing: 9, hit: false, bob: 0, won: false };
 const keys = {};
 let running = false;
+const lock = () => { try { canvas.requestPointerLock()?.catch?.(() => {}); } catch {} };
 const overlay = document.getElementById('overlay');
-overlay.addEventListener('click', () => { if (player.won) return; initAudio(); running = true; overlay.style.display = 'none'; canvas.requestPointerLock?.(); });
-canvas.addEventListener('click', () => { if (running && !document.pointerLockElement) canvas.requestPointerLock?.(); });
+overlay.addEventListener('click', () => { if (player.won) return; initAudio(); running = true; overlay.style.display = 'none'; lock(); });
+canvas.addEventListener('click', () => { if (running && !document.pointerLockElement) lock(); });
 addEventListener('contextmenu', e => e.preventDefault());
 addEventListener('mousemove', e => { if (document.pointerLockElement !== canvas) return;
   player.yaw -= e.movementX * .0024; player.pitch = Math.max(-1.3, Math.min(1.3, player.pitch - e.movementY * .0024)); });
