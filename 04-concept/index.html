@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>The Flesh · 04 Concept sheet</title>
+<meta name="claude:search" content="Concept sheet for The Flesh: rough sketches defining the look and function of a taisui-like flesh and fungus growth before the next playable prototype. Covers what the growth is made of, the small kit of reusable parts, the granary before and after it grows, the single fold that fire opens, the cellar route, the chamber where the boy hacks at the knot, the visual clock that shows him being shut in, and the ending.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  :root { --paper:#f4efe6; --ink:#2b2622; --dim:#7a7068; --flesh:#d9a79c; --meat:#9a4a44; --bloom:#fbf6e6; --stone:#d6d0c4; --beyond:#4a3f3a; --light:#f0c84a; --scar:#f6e3d6; --line:#cfc6b6; }
+  @media (prefers-color-scheme: dark) { :root { --paper:#1b1816; --ink:#e6ddd0; --dim:#a39a8e; --flesh:#8a544c; --meat:#c0625a; --bloom:#d8cfb8; --stone:#4a4640; --beyond:#0c0a09; --light:#e0b63a; --scar:#e8cdbd; --line:#3a352f; } }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--paper); color:var(--ink); font:16px/1.55 Georgia, "Times New Roman", serif; }
+  main { max-width:1080px; margin:0 auto; padding:40px 20px 80px; }
+  h1 { font-size:30px; margin:0 0 4px; } h2 { font-size:21px; margin:44px 0 8px; border-bottom:1px solid var(--line); padding-bottom:4px; }
+  h3 { font-size:16px; margin:0 0 6px; }
+  p, li { max-width:70ch; } .sub { color:var(--dim); margin:0 0 20px; }
+  a { color:inherit; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr)); gap:26px; }
+  figure { margin:0; border:1px solid var(--line); padding:14px; }
+  figure svg { width:100%; height:auto; display:block; }
+  figcaption ol, figcaption ul { margin:6px 0 0; padding-left:20px; font-size:14.5px; } figcaption p { font-size:14.5px; margin:6px 0 0; }
+  .tw { overflow-x:auto; } table { border-collapse:collapse; font-size:14.5px; min-width:640px; } th, td { border:1px solid var(--line); padding:6px 9px; text-align:left; vertical-align:top; }
+  svg text { font:11px/1 "Courier New", monospace; fill:var(--ink); } svg text.sm { font-size:9.5px; fill:var(--dim); } svg text.b { font-weight:bold; }
+  .k { fill:none; stroke:var(--ink); stroke-width:1.4; stroke-linecap:round; stroke-linejoin:round; }
+  .kd { fill:none; stroke:var(--ink); stroke-width:1; stroke-dasharray:4 4; }
+  .fl { fill:var(--flesh); stroke:var(--ink); stroke-width:1.5; } .mt { fill:var(--meat); stroke:var(--ink); stroke-width:1.2; }
+  .bl { fill:var(--bloom); stroke:var(--ink); stroke-width:1; stroke-dasharray:1 3; }
+  .st { fill:var(--stone); stroke:var(--ink); stroke-width:1.5; } .wd { fill:var(--paper); stroke:var(--ink); stroke-width:1.5; }
+  .by { fill:var(--beyond); stroke:var(--ink); stroke-width:1.2; } .lt { fill:var(--light); opacity:.6; stroke:none; }
+  .th { fill:none; stroke:var(--dim); stroke-width:.9; } .cd { fill:none; stroke:var(--meat); stroke-width:2.6; stroke-linecap:round; }
+  .sc { fill:none; stroke:var(--scar); stroke-width:5; stroke-linecap:round; } .sc2 { fill:none; stroke:var(--ink); stroke-width:1; stroke-dasharray:2 3; }
+  .fg { fill:var(--ink); stroke:none; } .nb { fill:var(--paper); stroke:var(--ink); stroke-width:1.2; }
+  .ar { fill:none; stroke:var(--ink); stroke-width:1.6; marker-end:url(#ah); }
+</style>
+</head>
+<body>
+<main>
+<h1>The Flesh · 04 Concept sheet</h1>
+<p class="sub">Rough sketches to agree look and function before the next playable. Not a game. <a href="../index.html">All releases</a></p>
+
+<h2>The idea in five rules</h2>
+<ol>
+  <li><b>The body never moves.</b> The mass is plain static geometry. Growth between visits is a swapped arrangement, never something that morphs in front of you.</li>
+  <li><b>One part moves: the fold.</b> Wherever the growth meets a post, a door frame or an arch it leaves a seam. That seam is the only interactive prop, above ground and below.</li>
+  <li><b>It behaves like a wet sponge.</b> Fire drives the water out, so the lips of a fold shrivel and the gap widens. It soaks back up from the body and swells shut again. Steam hides the change.</li>
+  <li><b>Harm is written on it as scars.</b> A cut closes into a pale ridge that stands proud. A fold that has scarred over never opens again. Scars are how you read what has been done to it.</li>
+  <li><b>One mood dial for the whole organism.</b> A single "agitation" value drives breathing speed, colour flush, weeping and sound everywhere at once. It is the urgency cue at the end.</li>
+</ol>
+
+<h2>Sketches</h2>
+<div class="grid" id="grid"></div>
+
+<h2>What has to be built at HD quality</h2>
+<div class="tw"><table>
+<tr><th>Part</th><th>What it is</th><th>Used where</th><th>Cost</th></tr>
+<tr><td>Skin material</td><td>One layered material: liver skin, pale bloom, seared, wet, flushed. Cut face is a flat meat colour with no fibre or vein.</td><td>Everything</td><td>One material, a few masks</td></tr>
+<tr><td>Lobes</td><td>Six to eight static lumps that stack into mounds, walls and ceilings.</td><td>Granary states, yard, cellar</td><td>Static meshes</td></tr>
+<tr><td>The fold</td><td>One rigged prop with four poses: gap, burnt open, swollen in steps, scarred shut. Three placements: standing, low, keyhole.</td><td>Granary, every cellar hurdle, the boy's gap, the ending</td><td>One rig, the only animation</td></tr>
+<tr><td>Threads and cords</td><td>Pale threads as decals, thicker cords as splines.</td><td>Soil, walls, leading to the knot</td><td>Decals and splines</td></tr>
+<tr><td>Bulb and knot</td><td>A pale glossy bulb. Small ones push up through soil; the big one is the knot.</td><td>Passive clues above, the boy's target below</td><td>Two static meshes</td></tr>
+<tr><td>Scar</td><td>A raised pale ridge.</td><td>Cut interaction, messer scars, sealed folds, the knot</td><td>One decal mesh</td></tr>
+<tr><td>Effects</td><td>Steam burst, weeping drip, agitation dial.</td><td>Everywhere</td><td>Two effects, one shader value</td></tr>
+</table></div>
+<p>Not needed: runtime deformation, physics bodies, fluids, destruction, or a second kind of obstacle.</p>
+
+<h2>What the next playable would test</h2>
+<ul>
+  <li>Granary in two states, switched with a key, to judge the fold at a timber post.</li>
+  <li>Investigation spots with a toggle: no marker on the growth (props only) against a subtle marker on the growth (pale edge, weeping spot).</li>
+  <li>A short cellar with three fold placements, then the keyhole chamber with the light-wedge clock and both endings.</li>
+</ul>
+
+<h2>Open questions</h2>
+<ol>
+  <li>Does the boy's gap work as the same fold in a keyhole shape, or do you want a visibly different structure there?</li>
+  <li>The knot is a false heart, since the growth has no root. Is that the reading you want?</li>
+  <li>The mq019 notes say Growth1 nearly fills the granary. This sheet follows your newer brief: it divides the room in two.</li>
+</ol>
+</main>
+
+<script>
+const f = n => Math.round(n * 10) / 10;
+let G = [], TX = [], cid = 0;
+function bp(cx, cy, rx, ry, seed, n = 10, j = .2) {
+  let s = seed * 7919 + 13; const r = () => (s = (s * 16807) % 2147483647) / 2147483647;
+  const p = []; for (let i = 0; i < n; i++) { const a = i / n * 6.2832, k = 1 + (r() - .5) * 2 * j; p.push([cx + Math.cos(a) * rx * k, cy + Math.sin(a) * ry * k]); }
+  let d = ''; for (let i = 0; i < n; i++) { const a = p[(i + n - 1) % n], b = p[i], c = p[(i + 1) % n], e = p[(i + 2) % n];
+    if (!i) d += `M${f(b[0])} ${f(b[1])}`; d += `C${f(b[0] + (c[0] - a[0]) / 6)} ${f(b[1] + (c[1] - a[1]) / 6)} ${f(c[0] - (e[0] - b[0]) / 6)} ${f(c[1] - (e[1] - b[1]) / 6)} ${f(c[0])} ${f(c[1])}`; }
+  return d + 'Z';
+}
+const B = (cx, cy, rx, ry, seed, c = 'fl', n, j) => G.push(`<path class="${c}" d="${bp(cx, cy, rx, ry, seed, n, j)}"/>`);
+const R = (x, y, w, h, c = 'k') => G.push(`<rect class="${c}" x="${x}" y="${y}" width="${w}" height="${h}"/>`);
+const P = (d, c = 'k') => G.push(`<path class="${c}" d="${d}"/>`);
+const C = (x, y, r, c = 'k') => G.push(`<circle class="${c}" cx="${x}" cy="${y}" r="${r}"/>`);
+const A = (d) => TX.push(`<path class="ar" d="${d}"/>`);
+const T = (x, y, s, c = '', anchor = 'start') => TX.push(`<text class="${c}" x="${x}" y="${y}" text-anchor="${anchor}">${s}</text>`);
+const N = (x, y, n) => TX.push(`<circle class="nb" cx="${x}" cy="${y}" r="8"/><text class="b" x="${x}" y="${y + 3.5}" text-anchor="middle">${n}</text>`);
+const clip = (x, y, w, h, fn) => { const id = 'c' + (cid++); G.push(`<clipPath id="${id}"><rect x="${x}" y="${y}" width="${w}" height="${h}"/></clipPath><g clip-path="url(#${id})">`); fn(); G.push('</g>'); };
+// side-view person: feet at (x,y), height h
+const man = (x, y, h) => { C(x, y - h * .9, h * .1, 'fg'); P(`M${x - h * .12} ${y}L${x - h * .1} ${y - h * .76}Q${x} ${y - h * .84} ${x + h * .1} ${y - h * .76}L${x + h * .12} ${y}Z`, 'fg'); };
+// plan-view person
+const topv = (x, y, a = -90) => { C(x, y, 6, 'fg'); const r = a * Math.PI / 180; P(`M${f(x + Math.cos(r) * 11)} ${f(y + Math.sin(r) * 11)}L${f(x + Math.cos(r + 2) * 6)} ${f(y + Math.sin(r + 2) * 6)}L${f(x + Math.cos(r - 2) * 6)} ${f(y + Math.sin(r - 2) * 6)}Z`, 'fg'); };
+const threads = (x, y, n, len, seed, up = 1) => { let s = seed; const r = () => (s = (s * 16807) % 2147483647) / 2147483647;
+  for (let i = 0; i < n; i++) { const dx = (r() - .5) * len * 1.6, dy = up * len * (.5 + r() * .6); P(`M${x} ${y}q${f(dx * .2)} ${f(dy * .6)} ${f(dx)} ${f(dy)}`, 'th'); } };
+// a fold seen from the front. gap: slit width; hole: child crawl hole radius; o: flags
+function fold(x, y, w, h, gap, o = {}) {
+  R(x, y, w, h, o.lit ? 'lt' : 'by'); if (o.lit) R(x, y, w, h, 'k');
+  clip(x, y, w, h, () => {
+    if (o.boy) { P(`M${x + w / 2 - 14} ${y + h}L${x + w / 2} ${y + h - 46}L${x + w / 2 + 14} ${y + h}Z`, 'lt'); }
+    const rx = (w - gap) / 2, cls = o.burnt ? 'bl' : 'fl';
+    B(x - 2, y + h / 2, rx + 2, h * .8, o.seed || 3, cls, 12, o.burnt ? .1 : .07);
+    B(x + w + 2, y + h / 2, rx + 2, h * .8, (o.seed || 3) + 5, cls, 12, o.burnt ? .1 : .07);
+    if (o.burnt) for (let i = 0; i < 6; i++) { P(`M${x + 6} ${y + 20 + i * 20}q${rx * .4} ${i % 2 ? 6 : -6} ${rx - 12} 2`, 'k'); P(`M${x + w - 6} ${y + 26 + i * 20}q${-rx * .4} ${i % 2 ? -6 : 6} ${-(rx - 12)} 2`, 'k'); }
+    if (o.hole) B(x + w / 2, y + h - o.hole * .8, o.hole, o.hole * 1.05, 9, o.lit ? 'lt' : 'by', 9, .1);
+    if (o.hole && o.lit) B(x + w / 2, y + h - o.hole * .8, o.hole, o.hole * 1.05, 9, 'k', 9, .1);
+    if (o.scar) { P(`M${x + w / 2} ${y + 4}q6 ${h * .25} -3 ${h * .5}t3 ${h * .5}`, 'sc'); P(`M${x + w / 2} ${y + 4}q6 ${h * .25} -3 ${h * .5}t3 ${h * .5}`, 'sc2'); }
+  });
+  if (o.post) R(x - 9, y - 6, 9, h + 6, 'wd');
+  if (o.arch) P(`M${x - 8} ${y + h}V${y}Q${x + w / 2} ${y - 16} ${x + w + 8} ${y}V${y + h}`, 'k');
+  if (o.steam) for (let i = 0; i < 3; i++) P(`M${x + w / 2 - 14 + i * 14} ${y - 4}q-6 -8 0 -14t0 -12`, 'th');
+}
+const figs = [];
+function panel(title, fn, notes, vb = '0 0 440 270') {
+  G = []; TX = []; fn();
+  figs.push(`<figure><h3>${title}</h3><svg viewBox="${vb}" role="img" aria-label="${title}"><g filter="url(#wob)">${G.join('')}</g>${TX.join('')}</svg><figcaption>${notes}</figcaption></figure>`);
+}
+
+// 1 ─ what it is made of
+panel('1 · What it is made of', () => {
+  P('M10 190H430', 'k'); for (let i = 0; i < 14; i++) P(`M${20 + i * 30} 196l8 6`, 'th');
+  threads(150, 188, 9, 50, 5); threads(230, 188, 8, 46, 11);
+  B(190, 135, 130, 68, 4, 'fl', 12, .16);
+  B(96, 150, 44, 34, 6, 'bl', 9, .2); B(292, 168, 36, 20, 8, 'bl', 9, .2);
+  P('M222 74C262 92 286 128 270 196L222 196Z', 'mt');
+  P('M120 96q14 -12 34 -4', 'sc'); P('M120 96q14 -12 34 -4', 'sc2');
+  for (let i = 0; i < 4; i++) P(`M${150 + i * 10} ${178 - i * 2}q30 ${-52 + i * 5} 60 ${-78 + i * 8}`, 'th');
+  N(150, 120, 1); N(84, 150, 2); N(250, 150, 3); N(137, 80, 4); N(180, 232, 5);
+  T(300, 60, 'cut face'); A('M298 64Q280 80 262 104');
+}, `<ol><li><b>Skin</b>: raw ox liver. Brown-red, wet, slightly leathery, with faint growth rings like a bracket fungus.</li>
+<li><b>Bloom</b>: pale fungal fuzz on the growing edge and on old, undisturbed skin.</li>
+<li><b>Inside</b>: plain, even meat. No fibre, no veins, no bone. This is the taisui look and it is cheap.</li>
+<li><b>Scar</b>: a cut closes into a pale ridge that stands proud.</li>
+<li><b>Threads</b>: pale roots in the soil. The same web runs under the whole farm.</li></ol>
+<p>Real references: taisui, beefsteak fungus (looks like liver, weeps red), kombucha skin (rubbery, layered), a wet sponge.</p>`);
+
+// 2 ─ the kit
+panel('2 · The kit: five parts, reused everywhere', () => {
+  const xs = [48, 136, 222, 308, 392];
+  B(xs[0], 120, 34, 40, 3, 'fl', 9, .2);
+  fold(xs[1] - 24, 76, 48, 88, 8, { post: 1, seed: 4 });
+  threads(xs[2], 74, 7, 44, 9); P(`M${xs[2] - 22} 80q20 30 8 54t12 34`, 'cd'); P(`M${xs[2] + 20} 78q-18 34 -4 60`, 'cd');
+  B(xs[3], 112, 22, 24, 5, 'bl', 9, .08); P(`M${xs[3] - 30} 160q16 -6 22 -28M${xs[3] + 30} 162q-14 -8 -20 -30M${xs[3]} 166v-28`, 'cd');
+  B(xs[4], 120, 30, 38, 7, 'fl', 9, .15); P(`M${xs[4] - 14} 100q16 14 24 42`, 'sc'); P(`M${xs[4] - 14} 100q16 14 24 42`, 'sc2');
+  ['LOBE', 'FOLD', 'THREADS', 'BULB', 'SCAR'].forEach((s, i) => T(xs[i], 196, s, 'b', 'middle'));
+  ['static mesh', 'the one rig', 'decal + spline', 'static mesh', 'decal mesh'].forEach((s, i) => T(xs[i], 211, s, 'sm', 'middle'));
+  ['never moves', '4 poses', 'cords too', 'knot = large', 'record of harm'].forEach((s, i) => T(xs[i], 224, s, 'sm', 'middle'));
+}, `<p>Everything in the quest is these five parts in different amounts. Only the fold animates. The lobes also work as terrain: something to climb over or duck under.</p>`);
+
+// room helper for 3 and 4
+function room() {
+  R(60, 30, 320, 200, 'k'); P('M196 230h48', 'wd'); T(220, 246, 'door', 'sm', 'middle');
+  P('M196 30h48', 'wd'); T(220, 24, 'back door: sealed cellar beyond', 'sm', 'middle');
+  R(146, 122, 10, 10, 'st'); R(284, 122, 10, 10, 'st');
+}
+// 3 ─ granary first visit
+panel('3 · Granary, first visit: a lump in the middle of the room', () => {
+  room(); B(220, 128, 64, 46, 5, 'kd', 12, .12); B(220, 128, 40, 30, 3, 'fl', 11, .2);
+  C(220, 128, 52, 'kd'); for (let i = 0; i < 5; i++) { const a = i * 1.26 + .4; C(f(220 + Math.cos(a) * 52), f(128 + Math.sin(a) * 52), 2, 'fg'); }
+  P('M262 150l34 26M292 172l8 -2M294 176l6 4', 'k'); P('M178 100q10 -8 22 -2', 'sc'); P('M178 100q10 -8 22 -2', 'sc2');
+  P('M150 160l26 -8l4 10l-26 8Z', 'wd'); topv(220, 210);
+  N(258, 86, 1); N(306, 184, 2); N(140, 172, 3); N(172, 90, 4);
+  T(388, 128, 'post', 'sm'); A('M386 126L298 127');
+}, `<p>Room is fully walkable. Each numbered spot is where Ciri stops and remarks on the growth. None needs a marker on the growth itself, because each is a man-made thing the growth has disturbed.</p>
+<ol><li><b>Farmer's stakes and chalk ring</b>: he measured it. It is already past the ring.</li>
+<li><b>Pitchfork</b> leant against it, now half swallowed.</li>
+<li><b>Floorboards</b> lifted from below around the caved-in hole.</li>
+<li><b>Messer scars</b> standing proud. Here she can also cut it (closes) and press it (sinks, swells back).</li></ol>`);
+
+// 4 ─ granary grown
+panel('4 · Granary, after it grows: the room is cut in two', () => {
+  room(); B(120, 126, 76, 44, 4, 'fl', 12, .14); B(318, 128, 76, 46, 9, 'fl', 12, .14); B(226, 128, 60, 40, 2, 'fl', 12, .12);
+  R(146, 122, 10, 10, 'st'); R(284, 122, 10, 10, 'st'); P('M286 96q6 30 -2 62', 'by');
+  topv(250, 200, -60); A('M256 190Q276 170 284 150'); A('M286 104Q280 80 240 46');
+  T(70, 222, 'front pocket', 'sm'); T(70, 46, 'back half', 'sm'); N(310, 128, 1); N(330, 84, 2);
+  P('M262 150l20 14', 'kd');
+}, `<ol><li><b>The fold</b>: the growth has gone round the timber post and left a seam against it. You can see through it but not fit. One burst of fire and the lips shrivel back enough to squeeze through sideways.</li>
+<li>The stakes, the chalk ring and the pitchfork are gone inside it. That is the growth report, with no words.</li></ol>
+<p>This is the tutorial for the only mechanic. The rule the player learns: <b>look for the seam where growth meets timber or stone.</b></p>`);
+
+// 5 ─ the fold, four poses
+panel('5 · The fold: one prop, four poses', () => {
+  const xs = [30, 136, 242, 348], y = 40, w = 70, h = 150;
+  fold(xs[0], y, w, h, 9, { post: 1, lit: 1 });
+  fold(xs[1], y, w, h, 34, { post: 1, lit: 1, burnt: 1, steam: 1 }); man(xs[1] + w / 2, y + h, 104);
+  fold(xs[2], y, w, h, 18, { post: 1, lit: 1, seed: 6 });
+  fold(xs[3], y, w, h, -30, { post: 1, scar: 1 });
+  ['A · GAP', 'B · BURNT', 'C · SOAKING BACK', 'D · SCARRED'].forEach((s, i) => T(xs[i] + w / 2, 212, s, 'b', 'middle'));
+  ['see through,', 'pale, wrinkled,', 'swells, quivers,', 'lips met, ridge'].forEach((s, i) => T(xs[i] + w / 2, 226, s, 'sm', 'middle'));
+  ["can't fit", 'squeeze through', 'closes behind you', 'never opens'].forEach((s, i) => T(xs[i] + w / 2, 238, s, 'sm', 'middle'));
+  A('M104 110h26'); A('M210 110h26'); P('M276 30Q170 6 66 30', 'kd');
+}, `<p>Fire takes A to B behind a puff of steam. A few seconds later B passes through C back to A. A blade cut does nothing useful: it adds a scar and makes the lips one step fatter, so the next burn opens less.</p>
+<p>D is the dead end of the same prop. The ending uses it, and a few scarred folds early in the cellar foreshadow it.</p>`);
+
+// 6 ─ cellar route
+panel('6 · Cellar route: brick turns to growth', () => {
+  P('M10 60H430M10 200H430', 'k'); P('M10 200l-0 -30h14v10h14v10h14v10', 'k');
+  for (let i = 0; i < 5; i++) for (let j = 0; j < 3; j++) R(60 + i * 22 + (j % 2) * 8, 64 + j * 10, 18, 8, 'th');
+  threads(130, 60, 6, 30, 4); threads(160, 200, 5, 26, 8, -1); P('M170 62q20 20 44 10', 'cd'); P('M180 198q16 -16 40 -8', 'cd');
+  B(232, 66, 22, 16, 3); B(262, 196, 26, 18, 5); B(300, 68, 30, 24, 7); B(330, 194, 30, 22, 9); B(380, 70, 40, 30, 2); B(396, 192, 40, 26, 4);
+  [[216, 0], [286, 1], [338, 0], [356, 0]].forEach(([x, low]) => { R(x, low ? 150 : 62, 7, low ? 50 : 138, 'st'); B(x + 3, low ? 176 : 130, 9, low ? 22 : 64, x, 'fl', 9, .1); });
+  R(286, 62, 7, 88, 'st'); man(40, 170, 44); A('M56 150h40');
+  R(404, 62, 8, 138, 'st'); B(408, 124, 10, 60, 3, 'fl', 9, .1); C(424, 190, 4, 'lt'); man(420, 200, 26);
+  ['BRICK', 'THREADS', 'CORDS', 'LOBES', 'WALLS'].forEach((s, i) => T(40 + i * 86, 22, s, 'b'));
+  N(219, 222, 1); N(289, 222, 2); N(347, 222, 3); N(408, 222, 4);
+}, `<ol><li><b>Standing fold</b> in a door frame. Same as the granary: burn, squeeze.</li>
+<li><b>Low fold</b> under a fallen lintel. Burn, crawl.</li>
+<li><b>Two folds, one pocket.</b> The first closes behind you before the second can be opened. The only real timing beat.</li>
+<li><b>Keyhole fold</b>: the boy's chamber. See sketch 7.</li></ol>
+<p>The boy is small, so he came through every one of these without fire. Ciri is not, so she needs it each time. That one fact sets up the ending.</p>`);
+
+// 7 ─ the boy's chamber
+panel('7 · The last fold: the boy, the lantern, the knot', () => {
+  R(10, 20, 420, 220, 'st'); P('M10 208H430', 'k');
+  P('M150 240L200 208H240L300 240Z', 'lt');
+  fold(140, 34, 160, 174, 10, { arch: 1, lit: 1, hole: 30, seed: 5 });
+  clip(140, 34, 160, 174, () => {});
+  B(220, 86, 20, 22, 5, 'bl', 9, .08); P('M190 60q14 10 20 22M252 58q-12 12 -18 24M220 40v26', 'cd');
+  C(213, 200, 4, 'fg'); man(228, 206, 30);
+  B(60, 120, 56, 90, 3, 'fl', 11, .12); B(384, 124, 52, 92, 8, 'fl', 11, .12);
+  N(220, 126, 1); N(256, 190, 2); N(244, 82, 3); N(330, 226, 4);
+  T(22, 258, 'seen from Ciri’s side', 'sm');
+}, `<ol><li><b>Slit at eye height</b>: you see him, he hears you. Too narrow for an adult.</li>
+<li><b>Crawl hole at the foot</b>: child-sized. He could come out on his own at any moment. Ciri cannot go in.</li>
+<li><b>The knot</b>: a pale, tight bulb where the cords meet. It throbs harder than anything else and weeps red when cut, so to a boy it is the heart. It is not: there is no root.</li>
+<li><b>Lantern light</b> pours out through the crawl hole onto Ciri's floor. That wedge of light is the clock.</li></ol>
+<p>No fire: a burst would go straight through the slit onto him. No blade: it only fattens the lips. So she can only talk.</p>`);
+
+// 8 ─ the clock
+panel('8 · The clock: every hack shuts him in a little more', () => {
+  const xs = [26, 132, 238, 344], w = 70, h = 120, y = 30, holes = [22, 16, 9, 0], gaps = [9, 6, 3, -30];
+  xs.forEach((x, i) => {
+    if (holes[i]) P(`M${x + w / 2 - holes[i] * 2.2} ${y + h + 44}L${x + w / 2 - holes[i] * .8} ${y + h}h${holes[i] * 1.6}L${x + w / 2 + holes[i] * 2.2} ${y + h + 44}Z`, 'lt');
+    fold(x, y, w, h, gaps[i], { arch: 1, lit: i < 3, hole: holes[i], scar: i == 3, seed: 5 });
+    P(`M${x - 6} ${y + h}h${w + 12}`, 'k');
+  });
+  ['calm', 'hack', 'hack hack', 'shut'].forEach((s, i) => T(xs[i] + w / 2, 212, s, 'b', 'middle'));
+  ['wide wedge', 'lips step fatter', 'a strip of light', 'dark. scar.'].forEach((s, i) => T(xs[i] + w / 2, 226, s, 'sm', 'middle'));
+  A('M100 90h26'); A('M206 90h26'); A('M312 90h26');
+  T(220, 246, 'breathing quickens · skin flushes dark', 'sm', 'middle'); T(220, 260, 'ceiling weeps · scars rise on the knot', 'sm', 'middle');
+}, `<p>The player reads the danger from the room, with no timer on screen:</p>
+<ul><li>The crawl hole narrows one step per few hacks, and the light on Ciri's floor narrows with it.</li>
+<li>Each hack sends one flinch through every surface, and the breathing gets faster.</li>
+<li>The knot does not weaken. Each cut closes into a ridge, so it grows more armoured while he thinks he is winning.</li>
+<li>The pale bloom drains away and the skin goes dark and wet. Drips start from the ceiling.</li></ul>
+<p>All of it hangs off the fold's swollen steps and the one agitation dial.</p>`);
+
+// 9 ─ ending
+panel('9 · Ending: it closes in front of her', () => {
+  P('M10 60H430M10 200H430', 'k'); P('M10 200v-30h14v10h14v10h14v10', 'k');
+  B(250, 66, 30, 20, 3); B(300, 196, 36, 22, 5); B(350, 68, 40, 28, 7); B(180, 196, 26, 16, 9); B(130, 66, 22, 14, 2);
+  [[120, 30], [210, 18], [290, 8]].forEach(([x, g], i) => { R(x, 62, 7, 138, 'st'); B(x + 4, 100, 10, 36 + (3 - i) * 0, x, 'fl', 9, .1); B(x + 4, 200 - 30 - i * 14, 11, 34 + i * 12, x + 1, 'fl', 9, .1); });
+  R(396, 62, 8, 138, 'st'); B(400, 130, 12, 70, 3, 'fl', 9, .08); P('M400 66q5 34 -3 66t3 66', 'sc'); P('M400 66q5 34 -3 66t3 66', 'sc2');
+  man(360, 200, 44); A('M340 150H240'); A('M200 150H140'); A('M100 150H40');
+  N(400, 222, 1); N(250, 222, 2); N(30, 222, 3);
+}, `<ol><li>The keyhole reaches pose D. The lips meet and scar over, the light goes out, the hacking stops.</li>
+<li>The agitation dial goes to full. Every fold she opened on the way in is now swelling in steps. She burns each one again on the run, and each opens less than before.</li>
+<li>The entry fold scars over behind her. The cellar is sealed.</li></ol>
+<p>The escape reuses the same route and the same prop, played backwards and faster. Nothing new has to be built for it.</p>`);
+
+document.getElementById('grid').innerHTML =
+  '<svg width="0" height="0" style="position:absolute"><defs><filter id="wob" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="4.5"/></filter><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10Z" fill="context-stroke"/></marker></defs></svg>'
+  + figs.join('');
+</script>
+</body>
+</html>
