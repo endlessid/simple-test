@@ -414,7 +414,7 @@ export function lipObject({ geometry, material, wet, dry, dryWeight, h, d, scars
       }
       ridge = fleshMesh(B.finish(), material); ridge.frustumCulled = false; group.add(ridge);
     }
-    for (let i = 0; i < n; i++) for (let m = 0; m < 3; m++) col.array[i * 3 + m] = lerp(baseCol[i * 3 + m], scarColour[m], bulk[i] * 0.5);
+    for (let i = 0; i < n; i++) for (let m = 0; m < 3; m++) col.array[i * 3 + m] = lerp(baseCol[i * 3 + m], scarColour[m], bulk[i] * 0.7);
     col.needsUpdate = true;
   }
   // bulge: how far the lip reaches from its root, metres. dry: 0 wet and full .. 1 shrivelled.
@@ -450,13 +450,13 @@ export function outline(hx, hz, wall) {
 // ---- the small parts. Built the same way in every look; each look brings its own colours
 // and proportions, and its own material does the rest.
 
-// A pale ridge along +x, from the origin, lying on a surface that faces +y.
+// A pale ridge along +x, centred on the origin, lying on a surface that faces +y.
 export function scarMesh({ length, seed = 1, material, colour, half = 0.021, high = 0.018 }) {
   const R = rng(seed, 3), B = builder(), p1 = R(), p2 = R(), L = Math.max(length, 0.01);
   welt(B, t => {
     const z = 0.012 * Math.sin(TAU * (0.7 * t + p1)) + 0.006 * Math.sin(TAU * (2.3 * t + p2));
     const dz = 0.012 * TAU * 0.7 * Math.cos(TAU * (0.7 * t + p1)) / L, l = Math.hypot(1, dz);
-    return { p: [t * L, 0, z], n: [0, 1, 0], s: [-dz / l, 0, 1 / l] };
+    return { p: [(t - 0.5) * L, 0, z], n: [0, 1, 0], s: [-dz / l, 0, 1 / l] };
   }, { half, high, colour, seed, steps: Math.max(8, Math.round(L / 0.035)), sink: 0.012 });
   return fleshMesh(B.finish(), material);
 }

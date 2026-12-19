@@ -79,9 +79,13 @@ try {
     if (kind === 'wait') await page.waitForTimeout(+v);
     else if (kind === 'out') { fs.mkdirSync(path.dirname(path.resolve(v)), { recursive: true }); await page.screenshot({ path: v }); console.log('[saved]', v); }
     else if (kind === 'eval') {
-      // one expression is returned as it is; several statements run as written (use `return` to get a value back)
-      const body = /\breturn\b|;/.test(v) ? v : `return (${v})`;
-      const out = await page.evaluate(`(async () => { ${body} })()`);
+      // one expression: its value comes back. Anything else runs as written (use `return` for a value).
+      const out = await page.evaluate(async code => {
+        const AsyncFunction = (async () => {}).constructor;
+        let fn;
+        try { fn = new AsyncFunction(`return (${code}\n)`); } catch { fn = new AsyncFunction(code); }
+        return fn();
+      }, v);
       if (out !== undefined && out !== null) console.log('[eval]', JSON.stringify(out));
     } else { console.error(`unknown step --${kind}`); bad++; }
   }

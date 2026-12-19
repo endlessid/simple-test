@@ -1,23 +1,34 @@
 # The Flesh
 
-Retro first-person prototype: an abandoned medieval cheese cellar that something is growing in.
-Find the boy. The flesh blocks the way; fire and blade make it give.
+Prototypes for one obstacle: a growth of living flesh and fungus that has taken over a small medieval farm,
+and how fire and blade make it give way. Everything here is a sketch. Each release exists to compare
+options before anything is built for real.
 
 ## Releases
 
 Each release is kept in its own folder and stays playable as it was; `index.html` at the root lists them.
 
+- `05-ab/` — A/B room: third person, built to sourced interior metrics. Each test asks one question and builds two or three answers in the same room, switchable from where you stand, each with a production cost note. `look-view.html` shows three looks for the growth and works by touch. The round's notes (metrics, kit options, production review, playtest) are in `05-ab/notes/`; `05-ab/BUILDING.md` says how to add a test.
+- `04-concept/` — concept sheet: nine sketches that define the growth as a kit of parts.
 - `03-traversal/` — traversal course: one tunnel, six stations. Fire makes the flesh shrink back for a few seconds (recoil, shrink, shrivel, tighten, swell); the player squeezes, crouches, climbs or jumps past before it closes. Blades only thicken it.
 - `02-gym/` — reaction gym: eight gates, eight flesh techniques, no regrowth.
 - `01-cellar/` — first level: five rooms and a hallway, find the boy, flesh regrows.
 
 A new iteration that differs a lot gets a new numbered folder; small fixes go into the current one.
 
+## How a round is run
+
+From round 05 on, a round is run by several agents with separate jobs: a metrics researcher, a kit designer,
+builders that each own one test, a playtester and a production reviewer who only ever see the files, and an
+orchestrator that briefs them. `CLAUDE.md` is the brief they all read, the roles are in `.claude/agents/`, and
+`/ab-round <what to compare>` runs a round in Claude Code. `node tools/shot.mjs <page>` opens any page
+headless, prints what it logged and saves screenshots.
+
 ## Run
 
 Any static server from the repo root, e.g. `python3 -m http.server`, then open `http://localhost:8000`.
 
-WASD move · mouse look · left click / Space sword · right click / F fireball · T torch
+WASD move · mouse look · left click / Space sword · right click / F fireball · T torch (releases 01 to 03; 05 lists its own keys on screen)
 
 ## The gym
 

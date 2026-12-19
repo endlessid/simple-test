@@ -52,7 +52,7 @@ const CFG = {
 
   // views: where the camera looks, from which side, and what has to fit in the frame
   cams: {
-    front: { target: [-0.62, 1.2, 0.8], az: 0.0, el: 0.07, fit: [4.5, 3.0] },
+    front: { target: [-0.64, 1.38, 0.9], az: 0.0, el: 0.07, fit: [5.7, 3.7] },
     side:  { target: [-0.35, 1.0, 0.7], az: -1.08, el: 0.12, fit: [3.6, 2.7] },
     close: { target: [0.3, 1.05, 0.85], az: 0.42, el: 0.05, dist: M.camera.distanceIndoor },
   },
@@ -226,7 +226,7 @@ function buildLook(mod) {
     const top = t => { ray.set(at(t), down); const hit = ray.intersectObject(single, true)[0]; return hit ? hit.point.y : S.h; };
     const y0 = top(0.08), y1 = top(0.92), ym = top(0.5);
     const scar = shadows(mod.makeScar({ length: len, seed: 2 }));
-    const a = at(0); scar.position.set(a.x, Math.max((y0 + y1) / 2, ym) - (y1 - y0) / 2, a.z);
+    const a = at(0.5); scar.position.set(a.x, Math.max((y0 + y1) / 2, ym), a.z);
     scar.rotation.order = 'YZX'; scar.rotation.y = yaw; scar.rotation.z = Math.atan2(y1 - y0, len * 0.84);
     scar.name = 'scar'; g.add(scar);
   }

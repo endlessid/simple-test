@@ -58,3 +58,32 @@ Earlier builds assumed blend shapes: the best shrivel, but such a fold [has to g
 - Other teams it depends on are named.
 
 **Unverified.** Whether the host game has squeeze, crawl and fire-reactive props. Whether the engine saves the active layer (docs silent; assume the quest system must). Bounce light leaking through a moving fold (inferred, untested). The status of skinned dense geometry on the team's engine version. The sharpness target (assumed 512–1,024 px/m). The frame cost of full-screen wet skin.
+
+## Variants
+
+Ranked by value for cost, best first; sizes cover the whole variant. One card per variant is in `costs.js`. Judged from stills, so nothing here speaks for timing or motion.
+
+**Lumps or pieces**
+- B prop scale (M), then A as sketched (L).
+- Know first: the big lumps are the stronger single form, even at full quality. B buys reuse and an editable layout; budget its join-hiders.
+
+**Five kinds of part, or three**
+- C lump, lip, ridge (M); A five parts (L); B lump, strand, skin (M, low end).
+- Know first: the earlier finding holds. Fewer part types saves a week or two; the money is in how the seam opens.
+- Rigged lips are the L. A resized stack is nearly free but reads as a prop shrinking. Swapped blocks are cheap but shut in one step.
+
+**What it is made of**
+- A liver (M); B pale and waxy (L); C shelves (L).
+- Know first: the look sets the frame cost and the scar colour.
+- Liver shows pale scars and is read by cheap wet highlights. Pale skin needs light glowing through it, the costliest shading, and hides them. Shelves need the most sculpts and cannot swell shut.
+
+**Keyhole, web or burrow**
+- B web (S); C burrow (S); A keyhole (M).
+- Know first: you choose how much of the boy is seen. Keyhole: a sliver, for a third sculpt. Web: all of him, but it looks cuttable. Burrow: only his light, for nothing new.
+- This revises section 6: the keyhole is no longer a must.
+
+**Props or marks**
+- B marked growth with one change (S); A props only (no added cost).
+- Know first: cost does not separate them. The empty sketch room flatters A, and B's marks reuse signals already taken: pale means scar, weeping means agitation.
+
+**Overall.** Balanced set: prop scale with two lump shapes per size; the swapped lip with threads, cords and raised scars from A; liver; the web; props plus a drip. Biggest cost driver: the rigged fold. Unverified: the frame cost of pale skin; the cost of a state on every lump; whether the host game already marks clues.

@@ -41,7 +41,7 @@ Keep these unless the designer changes them or the production review shows a che
 
 - Plain, descriptive English. A stranger should understand every label.
 - Never write internal codes, the real game's name, the studio's name or the names of the real game's characters, in any file, page title, search description or commit message. Say "the player character", "the boy", "the farmer", "the granary", "the cellar".
-- The 04 sheet still contains a few such names. Do not copy them forward.
+- The 04 sheet once contained a few such names. They have been replaced with plain descriptions: keep it that way.
 
 ## Repo rules
 

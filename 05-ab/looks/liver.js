@@ -22,7 +22,7 @@ const CFG = {
   pace: [0.85, 3.1],       // breathing speed, calm and agitated, radians a second
   tile: [0.62, 0.21],      // size in metres of one repeat of the skin detail: body, wet film
   lip: { wet: 0.30, dry: 0.135, lobe: 0.52, back: 0.03, thin: 0.5, wrinkle: 0.13, scars: 4 },
-  scar: { half: 0.017, high: 0.014 },
+  scar: { half: 0.024, high: 0.02 },
   colour: {
     skin: 0x7c2b2c, flushed: 0x93362b, livid: 0x47161f, ochre: 0x7d4028, crease: 0x2a0d12,
     bloom: 0xa8988a, dry: 0xa98d7b, scar: 0xdcbcae, thread: 0xcbbda6, bulb: 0xcf9d93,
@@ -106,7 +106,10 @@ function planLobes(w, h, d, rest, R) {
   const hx = w / 2, hz = d / 2, m = CFG.overhang, wall = rest === 'wall', hang = rest === 'ceiling', lobes = [];
   // p: a point on the outline with the way out. The lobe is pushed in until its belly just passes the box.
   const hung = (p, ra, rb, rc, cy, sag, tilt, extra) => {
-    const L = newLobe(R, { ox: p.ox, oz: p.oz, ra, rb, rc, cy, sag, hang: tilt, ...extra }), reach = rc * reachOf(L) - m;
+    const L = newLobe(R, { ox: p.ox, oz: p.oz, ra, rb, rc, cy, sag, hang: tilt, ...extra });
+    const through = Math.min(w / Math.max(Math.abs(p.ox), 1e-3), d / Math.max(Math.abs(p.oz), 1e-3));      // how much box lies behind it
+    L.rc = Math.min(rc, 0.8 * through / (reachOf(L) + 0.66));
+    const reach = L.rc * reachOf(L) - m;
     L.cx = p.x - p.ox * reach; L.cz = p.z - p.oz * reach; lobes.push(L); return L;
   };
   const tiers = Math.max(1, Math.round(h / CFG.tier)), th = h / tiers, room = wall ? 2 * hz : Math.min(hx, hz);
@@ -120,7 +123,7 @@ function planLobes(w, h, d, rest, R) {
       const part = share[i] / sum, p = O.at(s + part / 2); s += part;
       const ra = part * O.len * 0.5 * CFG.overlap, sag = 0.5 + 0.4 * R(), tilt = k === 0 && !hang ? 0.15 + 0.2 * R() : 0.5 + 0.35 * R();
       let rb = th * 0.78 * (0.9 + 0.25 * R()), cy;
-      if (hang) cy = h - k * th - rb * 0.78;
+      if (hang) { rb = Math.min(rb, (h - k * th + m) / 1.8); cy = h - k * th - rb * 0.78; }
       else { rb = Math.min(rb, (h + m) / (k === 0 ? 1.8 : 1)); cy = k === 0 ? rb * 0.8 : Math.min(k * th + rb * 0.62, h + m - rb); }
       hung(p, ra, rb, Math.min(ra * (0.55 + 0.3 * R()), 0.8 * room), cy, sag, tilt);
     }
@@ -139,6 +142,15 @@ function planLobes(w, h, d, rest, R) {
     const O = outline(hx, hz, wall), buds = Math.min(2 + (R() < 0.5 ? 1 : 0), CFG.maxLobes - lobes.length);
     for (let i = 0; i < buds; i++) { const rb = 0.08 + 0.07 * R(); hung(O.at(R()), rb * (0.9 + 0.5 * R()), rb, rb * 0.95, rb * 0.72, 0.55, 0.1, { bud: true }); }
   }
+  // Keep every lobe inside the box sideways, bar the overhang: slide it along and narrow it if it must.
+  const span = (L, dx, dz) => Math.max(0.03, Math.min(dx ? ((dx > 0 ? hx + m : -hx - m) - L.cx) / dx : Infinity, dz ? ((dz > 0 ? hz + m : -hz - m) - L.cz) / dz : Infinity));
+  const fit = (L, dx, dz, key) => {
+    const need = L[key] * bellyOf(BELLY, L.sag) * 1.06, a = span(L, dx, dz), b = span(L, -dx, -dz);
+    if (need <= a && need <= b) return;
+    if (2 * need > a + b) { L[key] *= (a + b) / (2 * need); L.cx += dx * (a - b) / 2; L.cz += dz * (a - b) / 2; }
+    else { const slide = need > a ? a - need : need - b; L.cx += dx * slide; L.cz += dz * slide; }
+  };
+  for (const L of lobes) { fit(L, -L.oz, L.ox, 'ra'); if (!L.hang) fit(L, L.ox, L.oz, 'rc'); }
   return lobes;
 }
 
@@ -153,6 +165,8 @@ function massGeometry(w, h, d, seed, rest) {
   const cut = V => {
     if (hang) V.y = Math.min(V.y, h + m); else V.y = Math.max(V.y, -m);
     if (wall) V.z = Math.max(V.z, -hz - m);
+    const far = m + 0.03;                          // a last limit, seldom reached
+    V.x = clamp(V.x, -hx - far, hx + far); V.z = clamp(V.z, -hz - far, hz + far); V.y = clamp(V.y, -far, h + far);
     return (hang ? V.y >= h + m - 1e-4 : V.y <= -m + 1e-4) || (wall && V.z <= -hz - m + 1e-4);
   };
   const crease = (x, y, z, self) => {            // how deep between other lobes a point lies
@@ -208,7 +222,7 @@ export function makeLip({ h, d, seed = 1 }) {
   const R = rng(seed, 2), C = CFG.lip, B = builder(), o = {}, at = [], off = [R() * 9, R() * 9, R() * 9];
   const n = Math.max(2, Math.round(h / C.lobe)), step = h / n, lobes = [], big = Math.floor(R() * n);
   for (let i = 0; i < n; i++) {
-    const L = newLobe(R, { ox: 1, oz: 0, cz: (R() - 0.5) * 0.05, ra: d / 2 * (0.95 + 0.1 * R()), rb: step * (0.76 + 0.12 * R()), sag: 0.55 + 0.35 * R(), hang: 0.45 + 0.3 * R() });
+    const L = newLobe(R, { ox: 1, oz: 0, cz: (R() - 0.5) * 0.05, ra: d / 2 * (0.8 + 0.06 * R()), rb: step * (0.76 + 0.12 * R()), sag: 0.55 + 0.35 * R(), hang: 0.45 + 0.3 * R() });
     L.rc = (C.wet + C.back) / (0.66 + reachOf(L)) * (i === big ? 1 : 0.84 + 0.14 * R());
     L.cx = -C.back + 0.66 * L.rc;
     L.cy = i === 0 ? L.rb * 0.8 : i === n - 1 ? h - L.rb * 0.96 : i * step + L.rb * 0.6;
@@ -243,7 +257,7 @@ export function makeLip({ h, d, seed = 1 }) {
 }
 
 // ------------------------------------------------------------------ the small parts
-// A pale ridge along +x, from the origin, lying on a surface that faces +y.
+// A pale ridge along +x, centred on the origin, lying on a surface that faces +y.
 export function makeScar({ length, seed = 1 }) { return scarMesh({ length, seed, material: material(), colour: COL.scar }); }
 // Pale rootlets over a patch w wide and h tall in the x-y plane, facing +z. They start along the bottom edge and climb.
 export function makeThreads({ w, h, seed = 1 }) { return threadsMesh({ w, h, seed, material: material(), tip: COL.thread, trunk: mix3(COL.thread, COL.skin, 0.45) }); }
